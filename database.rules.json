@@ -1,0 +1,63 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "sessions": {
+      ".read": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$pin": {
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid && root.child('admins/' + auth.uid).val() === true) || data.child('hostUid').val() === auth.uid)"
+        },
+        "currentQuestion": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid"
+        },
+        "revealedAnswer": {
+          ".read": "auth != null && (root.child('sessions/' + $pin + '/meta/status').val() === 'revealed' || root.child('sessions/' + $pin + '/meta/status').val() === 'leaderboard' || root.child('sessions/' + $pin + '/meta/status').val() === 'finished' || root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid)",
+          ".write": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid"
+        },
+        "players": {
+          ".read": "auth != null",
+          "$playerId": {
+            ".write": "auth != null && ((auth.uid === $playerId && root.child('sessions/' + $pin + '/meta/status').val() === 'lobby') || root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['name', 'enrollmentNo', 'branch', 'college', 'joinedAt'])"
+          }
+        },
+        "enrollmentMap": {
+          ".read": "auth != null",
+          "$enrollmentKey": {
+            ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && root.child('sessions/' + $pin + '/meta/status').val() === 'lobby') || root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid)"
+          }
+        },
+        "answers": {
+          ".read": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid",
+          "$questionIndex": {
+            ".read": "auth != null && (root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid || root.child('sessions/' + $pin + '/meta/status').val() === 'revealed' || root.child('sessions/' + $pin + '/meta/status').val() === 'leaderboard' || root.child('sessions/' + $pin + '/meta/status').val() === 'finished')",
+            "$playerId": {
+              ".read": "auth != null && (auth.uid === $playerId || root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid || root.child('sessions/' + $pin + '/meta/status').val() === 'revealed' || root.child('sessions/' + $pin + '/meta/status').val() === 'leaderboard' || root.child('sessions/' + $pin + '/meta/status').val() === 'finished')",
+              ".write": "auth != null && auth.uid === $playerId && !data.exists() && root.child('sessions/' + $pin + '/meta/status').val() === 'question' && root.child('sessions/' + $pin + '/meta/currentQuestionIndex').val() == $questionIndex",
+              ".validate": "newData.hasChildren(['selectedIndex', 'submittedAt', 'responseTime']) && newData.child('selectedIndex').val() >= 0 && newData.child('selectedIndex').val() <= 3"
+            }
+          }
+        },
+        "answerStats": {
+          ".read": "auth != null && (root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid || root.child('sessions/' + $pin + '/meta/status').val() === 'revealed' || root.child('sessions/' + $pin + '/meta/status').val() === 'leaderboard' || root.child('sessions/' + $pin + '/meta/status').val() === 'finished')",
+          ".write": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid"
+        },
+        "scores": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid"
+        },
+        "answerCount": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('sessions/' + $pin + '/meta/hostUid').val() === auth.uid"
+        }
+      }
+    }
+  }
+}

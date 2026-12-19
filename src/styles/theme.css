@@ -1,0 +1,124 @@
+:root {
+  /* Deep Navy / Purple Kahoot-inspired Theme */
+  --bg-deep: #09081b;
+  --bg-base: #110e2d;
+  --bg-surface: rgba(24, 20, 58, 0.82);
+  --bg-surface-solid: #18143a;
+  --bg-card: rgba(31, 26, 71, 0.78);
+  --bg-card-hover: rgba(44, 37, 97, 0.88);
+  --border-subtle: rgba(167, 139, 250, 0.18);
+  --border-strong: rgba(167, 139, 250, 0.42);
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Vibrant Accents */
+  --accent-purple: #7c3aed;
+  --accent-purple-bright: #a855f7;
+  --accent-blue: #2563eb;
+  --accent-cyan: #38bdf8;
+  --accent-green: #10b981;
+  --accent-green-bright: #22c55e;
+  --accent-yellow: #f59e0b;
+  --accent-gold: #facc15;
+  --accent-red: #ef4444;
+  --accent-pink: #ec4899;
+
+  /* Four distinct Kahoot Answer Card Colors */
+  --opt-a: #e21b3c;
+  --opt-a-dark: #9e1028;
+  --opt-a-glow: rgba(226, 27, 60, 0.45);
+
+  --opt-b: #1368ce;
+  --opt-b-dark: #0b468c;
+  --opt-b-glow: rgba(19, 104, 206, 0.45);
+
+  --opt-c: #d89e00;
+  --opt-c-dark: #9a7000;
+  --opt-c-glow: rgba(216, 158, 0, 0.45);
+
+  --opt-d: #26890c;
+  --opt-d-dark: #185a07;
+  --opt-d-glow: rgba(38, 137, 12, 0.45);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --shadow-lg: 0 24px 60px rgba(4, 2, 20, 0.55);
+  --shadow-card: 0 12px 32px rgba(4, 2, 20, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.24) 0%, transparent 38%),
+    radial-gradient(circle at 75% 88%, rgba(236, 72, 153, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 36%),
+    linear-gradient(160deg, #09081b 0%, #120f31 48%, #0d0a24 100%);
+  background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 12, 41, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.5);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.75);
+}
